@@ -1,6 +1,37 @@
-version: "3.8"
-
 services:
+  # Backend Spring Boot service
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: e-kamus-backend
+    ports:
+      - "8080:8080"
+    environment:
+      - SPRING_PROFILES_ACTIVE=docker
+      - LIBRETRANSLATE_URL=http://libretranslate:5000
+      - OLLAMA_URL=http://host.docker.internal:11434
+    depends_on:
+      - libretranslate
+    restart: unless-stopped
+    networks:
+      - e-kamus-network
+
+  # Frontend Angular service
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    container_name: e-kamus-frontend
+    ports:
+      - "4200:80"
+    depends_on:
+      - backend
+    restart: unless-stopped
+    networks:
+      - e-kamus-network
+
+  # LibreTranslate service
   libretranslate:
     image: libretranslate/libretranslate
     container_name: libretranslate-ms-zh

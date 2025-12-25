@@ -16,7 +16,7 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 @Service
-@Profile("dev")
+@Profile({ "dev", "docker" })
 public class DeepseekAiService {
 
     private static final Logger logger = LoggerFactory.getLogger(DeepseekAiService.class);
